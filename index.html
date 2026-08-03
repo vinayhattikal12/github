@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA - Premium Smart Ring & Bio-diagnostic wearable</title>
+  <meta name="description" content="Discover Aura. The premium titanium smart ring engineered to track sleep, recovery, and cardiac diagnostics. Minimal form. High fidelity.">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Three.js v0.128.0 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  
+  <!-- GSAP & ScrollTrigger v3.12.2 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Lenis Smooth Scroll CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  
+  <!-- SplitType Text Splitter CDN -->
+  <script src="https://unpkg.com/split-type"></script>
+</head>
+<body>
+
+  <!-- FIXED BACKGROUND CANVAS FOR HERO & SCIENCE SECTION (SCROLL CAMERA TIMELINES) -->
+  <div class="canvas-container-fixed" id="hero-canvas-container"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+        AURA
+      </a>
+      <nav>
+        <a href="#hero" class="nav-link">Home</a>
+        <a href="#science" class="nav-link">Technology</a>
+        <a href="#materials" class="nav-link">Craftsmanship</a>
+        <a href="#shop" class="nav-link">Shop</a>
+        <a href="#sizing" class="nav-link">Sizing</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="cart-toggle-btn" aria-label="Open Shopping Bag">
+          <!-- Monochrome Bag SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-title-container">
+      <span class="section-tag">Aura Smart Ring 4</span>
+      <h1 class="hero-title" id="hero-reveal-title">Crafted for health.</h1>
+      <p class="hero-subtitle">Medical-grade health intelligence captured in a seamless, lightweight titanium band. Simple. Discrete. Essential.</p>
+      <div class="hero-actions-container">
+        <a href="#shop" class="hero-cta-btn">
+          <span>Build Your Ring</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Space for the fixed background 3D canvas -->
+    <div class="hero-3d-spacer"></div>
+
+    <!-- Minimal Cards -->
+    <div class="hero-features">
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </div>
+        <h3>Restorative Sleep</h3>
+        <p>Monitor your sleep cycles, breathing patterns, and heart rate dips during overnight recovery phases.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h3>Predictive Vitals</h3>
+        <p>Tracks HRV fluctuations and temperature deviations to flag signs of physiological strain or fatigue early.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <h3>Active Balance</h3>
+        <p>Tracks active cycles, metabolic burn rates, and step intensity profiles without wrist-worn distractions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Science Exploded View Section (Center Aligned) -->
+  <section class="science-section" id="science">
+    <div class="science-header">
+      <span class="section-tag">Engineering Breakdown</span>
+      <h2 id="science-reveal-title">Precision engineered.</h2>
+      <p class="science-subtitle">Aura maps biological indicators from the digital arteries inside your finger, ensuring superior signal stability. Sensors are precision-molded into a thin biocompatible resin lining, free of seams or joints.</p>
+    </div>
+    
+    <div class="science-grid-layout">
+      <!-- Left Column Callouts -->
+      <div class="science-col left-col">
+        <div class="tech-item">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            Dual PPG Sensors
+          </h4>
+          <p>Monitors heart rate transit speeds and blood volume variations via optical infrared and green LED grids.</p>
+        </div>
+        <div class="tech-item">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+            NTC Thermistors
+          </h4>
+          <p>Continuously maps skin temperature changes, detecting immune responses and autonomic nervous states.</p>
+        </div>
+      </div>
+
+      <!-- Middle Column Spacer (Reserved for Centered 3D Ring) -->
+      <div class="science-col center-spacer-col"></div>
+
+      <!-- Right Column Callouts -->
+      <div class="science-col right-col">
+        <div class="tech-item">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Solid-State Battery
+          </h4>
+          <p>Houses a custom-sculpted, energy-dense lithium cell providing up to a full week of autonomy on a single charge.</p>
+        </div>
+        <div class="tech-item">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            Intelligent Alerts
+          </h4>
+          <p>Algorithms analyze biological baselines and silently push anomalies to your app without notifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials Asymmetrical Showcase -->
+  <section class="materials-section" id="materials">
+    <div class="materials-container">
+      <div class="materials-title-col">
+        <span class="section-tag">Craftsmanship</span>
+        <h2>Titanium. Pure. Indestructible.</h2>
+        
+        <!-- Technical Metallurgy Blueprint Showcase -->
+        <div class="materials-blueprint-container">
+          <div class="blueprint-hud">
+            <span class="hud-label">alloy: grade 5 ti</span>
+            <span class="hud-value">90% ti / 6% al / 4% v</span>
+          </div>
+          
+          <div class="blueprint-ring-wrapper">
+            <svg class="blueprint-ring-svg" viewBox="0 0 200 200" fill="none">
+              <!-- Grid Lines -->
+              <circle cx="100" cy="100" r="85" stroke="rgba(255,255,255,0.015)" stroke-width="1" />
+              <circle cx="100" cy="100" r="50" stroke="rgba(255,255,255,0.015)" stroke-width="1" stroke-dasharray="2 4" />
+              
+              <!-- Outer Ring Shell -->
+              <circle class="ring-stroke outer" cx="100" cy="100" r="70" stroke="rgba(226, 219, 205, 0.15)" stroke-width="3" />
+              
+              <!-- Inner Resin Sleeve -->
+              <circle class="ring-stroke inner" cx="100" cy="100" r="62" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5" stroke-dasharray="5 3" />
+              
+              <!-- Crosshairs -->
+              <line x1="100" y1="5" x2="100" y2="195" stroke="rgba(255,255,255,0.02)" stroke-width="0.75" stroke-dasharray="5 5" />
+              <line x1="5" y1="100" x2="195" y2="100" stroke="rgba(255,255,255,0.02)" stroke-width="0.75" stroke-dasharray="5 5" />
+              
+              <!-- Dimension Callout Lines -->
+              <path d="M 30,100 L 10,100 L 10,70" stroke="rgba(226, 219, 205, 0.25)" stroke-width="0.75" />
+              <path d="M 170,100 L 190,100 L 190,130" stroke="rgba(226, 219, 205, 0.25)" stroke-width="0.75" />
+            </svg>
+            
+            <div class="blueprint-tech-tag left-tag">
+              <span>TI-6AL-4V</span>
+              <span class="tag-desc">AEROSPACE GRADE 5</span>
+            </div>
+            
+            <div class="blueprint-tech-tag right-tag">
+              <span>DLC COATING</span>
+              <span class="tag-desc">DIAMOND-LIKE CARBON</span>
+            </div>
+          </div>
+          
+          <div class="blueprint-stats">
+            <div class="stat-item">
+              <span class="stat-num" id="stat-tensile">0<span>MPa</span></span>
+              <span class="stat-label">Tensile Strength</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" id="stat-density">0.00<span>g/cm³</span></span>
+              <span class="stat-label">Density</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="materials-desc-col">
+        <div class="materials-desc-block">
+          <h3>Aerospace Grade 5</h3>
+          <p>Built from a single billet of pure Grade 5 Titanium. Offers the ultimate strength-to-weight ratio: tougher than steel, yet practically weightless on your hand.</p>
+        </div>
+        <div class="materials-desc-block">
+          <h3>Diamond-Like Carbon</h3>
+          <p>Coated in a protective carbon layer (DLC). Resistant to daily abrasions, chemicals, and scratches, ensuring the matte or polished finish remains pristine over years of active wear.</p>
+        </div>
+        <div class="materials-desc-block">
+          <h3>Medical Resin Lining</h3>
+          <p>The interior consists of an allergy-free, non-reactive polymer resin. Completely smooth, water-sealed, and comfortable for round-the-clock wear, including sleep and training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Biometric Dashboard Section -->
+  <section class="dashboard-section" id="dashboard">
+    <div class="dashboard-container">
+      
+      <!-- Info Left Column -->
+      <div class="dashboard-info-col">
+        <span class="section-tag">INTELLIGENT INSIGHTS</span>
+        <h2>Your Body's Circular Rhythm.</h2>
+        <p>Aura translates clinical biometric telemetry into three intuitive daily scores. Track HRV, sleep stages, and recovery trends with zero subscription barriers.</p>
+        
+        <div class="dashboard-tabs">
+          <button class="dashboard-tab-btn active" data-dashboard-tab="readiness">
+            <span>Readiness Score</span>
+            <span class="tab-desc">Your daily capacity to perform and recover.</span>
+          </button>
+          <button class="dashboard-tab-btn" data-dashboard-tab="sleep">
+            <span>Sleep Analysis</span>
+            <span class="tab-desc">Detailed tracking of REM, deep, and light cycles.</span>
+          </button>
+          <button class="dashboard-tab-btn" data-dashboard-tab="hrv">
+            <span>HRV Recovery</span>
+            <span class="tab-desc">Heart rate variability stress indicators.</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Phone Mockup Right Column -->
+      <div class="dashboard-visual-col">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          
+          <div class="phone-content">
+            <!-- App Header -->
+            <div class="app-header">
+              <span class="app-title">AURA VITALS</span>
+              <span class="app-date">Today</span>
+            </div>
+            
+            <!-- Live Biometric Ring Score -->
+            <div class="app-score-circle">
+              <svg viewBox="0 0 100 100" class="score-circle-svg">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5" />
+                <circle id="score-circle-progress" cx="50" cy="50" r="42" fill="none" stroke="var(--accent-champagne)" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="26" />
+              </svg>
+              <div class="score-text-wrapper">
+                <span class="score-val" id="dashboard-score-val">92</span>
+                <span class="score-label" id="dashboard-score-label">Optimal</span>
+              </div>
+            </div>
+            
+            <!-- Dynamic Graph Card -->
+            <div class="app-graph-card">
+              <div class="graph-card-header">
+                <span id="graph-title" style="display: flex; align-items: center; gap: 0.5rem;">
+                  Heart Rate (HRV)
+                  <svg class="heart-pulse-icon" viewBox="0 0 24 24" fill="currentColor" width="12" height="12" style="color: #ff453a; display: inline-block; vertical-align: middle;">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+                <span class="graph-stat-highlight" id="graph-stat-val">58 bpm</span>
+              </div>
+              <div class="graph-wrapper">
+                <svg viewBox="0 0 300 100" class="graph-svg">
+                  <!-- Base grid lines -->
+                  <line x1="0" y1="20" x2="300" y2="20" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                  <line x1="0" y1="55" x2="300" y2="55" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                  <line x1="0" y1="90" x2="300" y2="90" stroke="rgba(255,255,255,0.03)" stroke-width="1" />
+                  <!-- Morphing path line -->
+                  <path id="graph-path-line" d="M 0,80 Q 50,20 100,50 T 200,30 T 300,70" fill="none" stroke="var(--accent-gold)" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Vitals Grid -->
+            <div class="vitals-grid">
+              <div class="vital-card">
+                <span class="v-label">Avg HRV</span>
+                <span class="v-val" id="vital-hrv">74 ms</span>
+              </div>
+              <div class="vital-card">
+                <span class="v-label">Body Temp</span>
+                <span class="v-val" id="vital-temp">98.2 °F</span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Interactive Product Configurator -->
+  <section class="customizer-section" id="shop">
+    <div class="customizer-container">
+      
+      <!-- Interactive drag-rotating WebGL Canvas -->
+      <div class="customizer-preview" id="customizer-preview-box">
+        <div class="customizer-canvas-container" id="customizer-canvas-container"></div>
+      </div>
+      
+      <!-- Option Configs -->
+      <div class="customizer-details">
+        <span class="section-tag">Interactive Shop</span>
+        <h2 id="customizer-product-title">AURA HORIZON</h2>
+        <p class="customizer-model-description" id="cust-model-desc">A seamless, perfectly circular band crafted from aerospace-grade titanium.</p>
+        <div class="product-price">
+          <span id="cust-price">$349</span>
+          <span class="original-price" id="cust-original-price">$399</span>
+        </div>
+        
+        <div class="customizer-divider"></div>
+        
+        <p class="customizer-label">1. Select Model Shape</p>
+        <div class="model-selector">
+          <button class="model-option active" data-model="horizon">
+            <h3>Horizon</h3>
+            <p>Perfect Circular Ring</p>
+          </button>
+          <button class="model-option" data-model="heritage">
+            <h3>Heritage</h3>
+            <p>Flat-top Plateau Rim</p>
+          </button>
+        </div>
+        
+        <p class="customizer-label">2. Select Finish</p>
+        <div class="color-selector">
+          <button class="color-option active" data-color="stealth" aria-label="Matte Black">
+            <div class="color-swatch swatch-stealth"></div>
+          </button>
+          <button class="color-option" data-color="silver" aria-label="Titanium Silver">
+            <div class="color-swatch swatch-silver"></div>
+          </button>
+          <button class="color-option" data-color="rose" aria-label="Rose Gold">
+            <div class="color-swatch swatch-rose"></div>
+          </button>
+          <button class="color-option" data-color="gold" aria-label="Polished Gold">
+            <div class="color-swatch swatch-gold"></div>
+          </button>
+          <span class="active-color-name" id="active-color-text">Matte Black</span>
+        </div>
+        
+        <p class="customizer-label">3. Select Size</p>
+        <div class="size-selector">
+          <div class="size-grid">
+            <button class="size-option active">6</button>
+            <button class="size-option">7</button>
+            <button class="size-option">8</button>
+            <button class="size-option">9</button>
+            <button class="size-option">10</button>
+            <button class="size-option">11</button>
+          </div>
+        </div>
+        
+        <button class="buy-button" id="add-to-cart-btn">
+          <span>ADD TO BAG</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Product Comparison Section -->
+  <section class="comparison-section" id="comparison">
+    <div class="comparison-container">
+      
+      <div class="comparison-header">
+        <span class="section-tag">SILHOUETTE COMPARISON</span>
+        <h2>Choose Your Form.</h2>
+        <p>A side-by-side design and structural review of Aura's signature titanium bands.</p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Architecture</th>
+              <th>
+                <span class="table-model-name">Aura Horizon</span>
+                <span class="table-model-price">$349</span>
+              </th>
+              <th>
+                <span class="table-model-name">Aura Heritage</span>
+                <span class="table-model-price">$349</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Design Profile</td>
+              <td>Perfect Circular Dome (Uniform thickness)</td>
+              <td>Flat-Top Plateau Rim (Classic signet silhouette)</td>
+            </tr>
+            <tr>
+              <td>Orientation Cue</td>
+              <td>Subtle outer dimple marker (Aligns bottom sensors)</td>
+              <td>Flat-top plateau serves as visual alignment cue</td>
+            </tr>
+            <tr>
+              <td>Finishing Texture</td>
+              <td>Mirror-Polished high-gloss reflective gloss</td>
+              <td>Brushed Satin & Textured Rugged Matte finishes</td>
+            </tr>
+            <tr>
+              <td>Available Colors</td>
+              <td>Polished Gold, Stealth, Chrome Silver, Rose Gold</td>
+              <td>Stealth, Chrome Silver, Matte Black, Brushed Titanium</td>
+            </tr>
+            <tr>
+              <td>Production Milling</td>
+              <td>Rotary Lathed & Micro-Diamond Polished</td>
+              <td>5-Axis CNC Facet Milled from titanium billet</td>
+            </tr>
+            <tr>
+              <td>Weight Class</td>
+              <td>4.0 to 5.5 grams (Featherlight, balanced)</td>
+              <td>5.0 to 6.8 grams (Substantial signet presence)</td>
+            </tr>
+            <tr>
+              <td>Bevel Detailing</td>
+              <td>Soft chamfered rounded comfort edges</td>
+              <td>Defined geometric bevelled facet lines</td>
+            </tr>
+            <tr>
+              <td>Biometrics & Internals</td>
+              <td>Clinical Dual PPG, 3x Temp, 3D Accel (Identical)</td>
+              <td>Clinical Dual PPG, 3x Temp, 3D Accel (Identical)</td>
+            </tr>
+            <tr>
+              <td>Water & Battery Specs</td>
+              <td>100m Depth, 7-Day Battery (Identical)</td>
+              <td>100m Depth, 7-Day Battery (Identical)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Shopping Bag Sidebar -->
+  <div class="cart-drawer-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Shopping Bag</h2>
+      <button class="close-cart-btn" id="close-cart-btn" aria-label="Close Shopping Bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <!-- Items list -->
+    <div class="cart-items-container" id="cart-items-list">
+      <div class="cart-empty-message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <p>Your shopping bag is empty.</p>
+      </div>
+    </div>
+    
+    <!-- Calculations -->
+    <div class="cart-footer">
+      <div class="cart-summary-line">
+        <span>Sizing Kit</span>
+        <span style="color: var(--accent-champagne);">FREE</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Shipping</span>
+        <span style="color: var(--accent-champagne);">FREE</span>
+      </div>
+      <div class="cart-summary-line total">
+        <span>Subtotal</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">
+        <span>COMPLETE ORDER</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>AURA</h3>
+        <p>Designing elegant, premium biometric wearables for daily recovery tracking and clinical diagnostic analytics.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#shop">Aura Horizon</a></li>
+          <li><a href="#shop">Aura Heritage</a></li>
+          <li><a href="#comparison">Silhouette Comparison</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Science</h4>
+        <ul>
+          <li><a href="#science">Cardio Diagnostics</a></li>
+          <li><a href="#science">Skin Thermography</a></li>
+          <li><a href="#science">Sleep Diagnostics</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping Details</a></li>
+          <li><a href="#">Warranty Info</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 AURA Inc. Engineered with medical-grade precision.</p>
+      <p>Terms of Use &bull; Privacy Policy</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
